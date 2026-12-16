@@ -10,12 +10,9 @@ type ImagenRotuladaProps = {
 }
 
 export default function ImagenRotulada({foto, texto, color} : ImagenRotuladaProps) {
-  const [fuenteCargada] = useFonts({
-    BebasNeue: require("../assets/BebasNeue-Regular.ttf"),
+  useFonts({
+    "BebasNeue": require("../assets/BebasNeue-Regular.ttf")
   })
-  if (!fuenteCargada) {
-    return null
-  }
   return (
     <ImageBackground source={foto} style={styles.estilo}>
         <Text style={[styles.titulo, { color }]}>{texto}</Text>
